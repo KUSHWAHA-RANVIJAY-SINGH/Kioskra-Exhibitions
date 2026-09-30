@@ -31,14 +31,17 @@ export default async function BlogListingPage() {
     let blogs = await Blog.find({}).sort({ createdAt: -1 });
     if (blogs && blogs.length > 0) {
       const parsed = JSON.parse(JSON.stringify(blogs));
-      posts = parsed.map((item: any) => ({
-        ...item,
-        id: item.id || item._id || item.slug,
-        heroImage:
-          item.heroImage && item.heroImage.trim() !== ""
-            ? item.heroImage
-            : "/images/hero_slider_1.webp",
-      }));
+      posts = parsed.map((item: any) => {
+        let heroImg = item.heroImage && item.heroImage.trim() !== "" ? item.heroImage : "/images/hero_slider_1.webp";
+        if (heroImg.endsWith(".png")) {
+          heroImg = heroImg.replace(/\.png$/i, ".webp");
+        }
+        return {
+          ...item,
+          id: item.id || item._id || item.slug,
+          heroImage: heroImg,
+        };
+      });
     } else {
       try {
         await Blog.insertMany(blogPostsData);

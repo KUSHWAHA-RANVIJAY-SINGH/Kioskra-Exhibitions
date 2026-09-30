@@ -22,7 +22,10 @@ async function getBlogPost(slug: string): Promise<{ post: BlogPost | null; allPo
     await connectDB();
     const dbBlogs = await Blog.find({});
     if (dbBlogs && dbBlogs.length > 0) {
-      const parsedBlogs: BlogPost[] = JSON.parse(JSON.stringify(dbBlogs));
+      const parsedBlogs: BlogPost[] = JSON.parse(JSON.stringify(dbBlogs)).map((p: any) => ({
+        ...p,
+        heroImage: p.heroImage ? p.heroImage.replace(/\.png$/i, ".webp") : "/images/hero_slider_1.webp"
+      }));
       const targetPost = parsedBlogs.find((p) => p.slug === slug);
       return { post: targetPost || null, allPosts: parsedBlogs };
     }

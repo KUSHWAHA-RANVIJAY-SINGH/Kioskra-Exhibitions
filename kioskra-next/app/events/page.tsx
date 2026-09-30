@@ -131,7 +131,7 @@ export default async function EventsPage() {
                 {/* Featured Image */}
                 <div className="relative h-56 w-full overflow-hidden bg-brand-softStone">
                   <Image
-                    src={event.featuredImage || "/images/Designs/1 (1).webp"}
+                    src={(event.featuredImage || "/images/Designs/1 (1).webp").replace(/\.png$/i, ".webp")}
                     alt={event.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

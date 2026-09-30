@@ -222,7 +222,7 @@ export default async function ExhibitionDetailPage({ params }: PageProps) {
         {/* Background Image with overlay */}
         <div className="absolute inset-0 z-0 opacity-40">
           <Image
-            src={exhibition.featuredImage || "/images/Designs/1 (1).webp"}
+            src={(exhibition.featuredImage || "/images/Designs/1 (1).webp").replace(/\.png$/i, ".webp")}
             alt={exhibition.title}
             fill
             priority

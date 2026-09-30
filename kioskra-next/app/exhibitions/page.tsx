@@ -155,7 +155,7 @@ export default async function ExhibitionsPage() {
                 {/* Featured Image */}
                 <div className="relative h-56 w-full overflow-hidden bg-neutral-900">
                   <Image
-                    src={exhibition.featuredImage || "/images/Designs/1 (1).webp"}
+                    src={(exhibition.featuredImage || "/images/Designs/1 (1).webp").replace(/\.png$/i, ".webp")}
                     alt={exhibition.title}
                     fill
                     sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"

@@ -16,6 +16,8 @@ async function getProject(slug: string) {
     const dbProject = await Project.findOne({ slug });
     if (dbProject) {
       const project = JSON.parse(JSON.stringify(dbProject));
+      const normHero = project.featuredImage ? project.featuredImage.replace(/\.png$/i, ".webp") : "/images/Designs/1 (1).webp";
+      const normGallery = (project.galleryImages && project.galleryImages.length > 0 ? project.galleryImages : [normHero]).map((img: string) => img.replace(/\.png$/i, ".webp"));
       return {
         slug: project.slug,
         title: project.title,
@@ -24,8 +26,8 @@ async function getProject(slug: string) {
         venue: project.location,
         areaSize: "Custom Stall",
         year: new Date(project.createdAt).getFullYear().toString(),
-        heroImage: project.featuredImage,
-        galleryImages: project.galleryImages && project.galleryImages.length > 0 ? project.galleryImages : [project.featuredImage],
+        heroImage: normHero,
+        galleryImages: normGallery,
         challenge: project.description || "Custom spatial stall design engineered and executed by Kioskra.",
         executionDetails: "Premium modular fabrication and on-site assembly within 72 hours guaranteed.",
         results: "Highly successful exhibition campaign with massive footfall and strong brand presence.",

@@ -25,20 +25,23 @@ export default function BlogPageClient({ posts }: BlogPageClientProps) {
 
   const safePosts = useMemo(
     () =>
-      (Array.isArray(posts) && posts.length > 0 ? posts : blogPostsData).map((p, idx) => ({
-        id: p?.id || (p as any)?._id || p?.slug || `post-${idx}`,
-        slug: p?.slug || `post-${idx}`,
-        title: p?.title || "Exhibition Guide",
-        category: p?.category || "Exhibitor Guides",
-        publishDate: p?.publishDate || "September 2026",
-        readTime: p?.readTime || "5 min read",
-        author: p?.author || "Kioskra Team",
-        heroImage:
-          p?.heroImage && p.heroImage.trim() !== ""
-            ? p.heroImage
-            : "/images/hero_slider_1.webp",
-        excerpt: p?.excerpt || "",
-      })),
+      (Array.isArray(posts) && posts.length > 0 ? posts : blogPostsData).map((p, idx) => {
+        let rawImg = p?.heroImage && p.heroImage.trim() !== "" ? p.heroImage : "/images/hero_slider_1.webp";
+        if (rawImg.endsWith(".png")) {
+          rawImg = rawImg.replace(/\.png$/i, ".webp");
+        }
+        return {
+          id: p?.id || (p as any)?._id || p?.slug || `post-${idx}`,
+          slug: p?.slug || `post-${idx}`,
+          title: p?.title || "Exhibition Guide",
+          category: p?.category || "Exhibitor Guides",
+          publishDate: p?.publishDate || "September 2026",
+          readTime: p?.readTime || "5 min read",
+          author: p?.author || "Kioskra Team",
+          heroImage: rawImg,
+          excerpt: p?.excerpt || "",
+        };
+      }),
     [posts]
   );
 
@@ -267,7 +270,9 @@ export default function BlogPageClient({ posts }: BlogPageClientProps) {
 // ── Featured Article Card ───────────────────────────────────
 function FeaturedCard({ post }: { post: ReturnType<typeof mapPost> }) {
   const [hovered, setHovered] = useState(false);
+  const [imgError, setImgError] = useState(false);
   const catColor = CATEGORY_COLORS[post.category] || "#2e66ff";
+  const imageSrc = imgError || !post.heroImage ? "/images/hero_slider_1.webp" : post.heroImage;
 
   return (
     <Link
@@ -291,13 +296,14 @@ function FeaturedCard({ post }: { post: ReturnType<typeof mapPost> }) {
         }}
       >
         {/* Image side */}
-        <div style={{ position: "relative", overflow: "hidden", minHeight: 320 }}>
+        <div style={{ position: "relative", overflow: "hidden", minHeight: 320, background: "#1f2937" }}>
           <Image
-            src={post.heroImage}
-            alt={post.title}
+            src={imageSrc}
+            alt=""
             fill
             sizes="(max-width: 768px) 100vw, 50vw"
             style={{ objectFit: "cover", transform: hovered ? "scale(1.05)" : "scale(1)", transition: "transform .6s" }}
+            onError={() => setImgError(true)}
             priority
           />
           <div style={{ position: "absolute", inset: 0, background: "linear-gradient(120deg, rgba(0,0,0,.5) 0%, transparent 60%)" }} />
@@ -373,7 +379,9 @@ function mapPost(p: PostItem) { return p; }
 // ── Standard Article Card ───────────────────────────────────
 function ArticleCard({ post }: { post: PostItem }) {
   const [hovered, setHovered] = useState(false);
+  const [imgError, setImgError] = useState(false);
   const catColor = CATEGORY_COLORS[post.category] || "#2e66ff";
+  const imageSrc = imgError || !post.heroImage ? "/images/hero_slider_2.webp" : post.heroImage;
 
   return (
     <article
@@ -389,13 +397,14 @@ function ArticleCard({ post }: { post: PostItem }) {
     >
       <Link href={`/blog/${post.slug}`} style={{ display: "flex", flexDirection: "column", flex: 1, textDecoration: "none", color: "inherit" }}>
         {/* Cover image */}
-        <div style={{ position: "relative", height: 210, background: "#e5e7eb", overflow: "hidden", flexShrink: 0 }}>
+        <div style={{ position: "relative", height: 210, background: "#1f2937", overflow: "hidden", flexShrink: 0 }}>
           <Image
-            src={post.heroImage}
-            alt={post.title}
+            src={imageSrc}
+            alt=""
             fill
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             style={{ objectFit: "cover", transform: hovered ? "scale(1.06)" : "scale(1)", transition: "transform .55s" }}
+            onError={() => setImgError(true)}
             loading="lazy"
           />
           {/* Gradient overlay */}

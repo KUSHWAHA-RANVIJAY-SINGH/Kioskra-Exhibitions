@@ -129,7 +129,7 @@ export default async function EventDetailPage({ params }: PageProps) {
         {/* Background Image with overlay */}
         <div className="absolute inset-0 z-0 opacity-40">
           <Image
-            src={event.featuredImage || "/images/Designs/1 (1).webp"}
+            src={(event.featuredImage || "/images/Designs/1 (1).webp").replace(/\.png$/i, ".webp")}
             alt={event.title}
             fill
             priority
