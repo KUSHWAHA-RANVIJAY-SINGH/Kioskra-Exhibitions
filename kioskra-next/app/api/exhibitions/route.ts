@@ -1,11 +1,41 @@
 import { NextResponse } from "next/server";
 import connectDB from "@/lib/db";
 import Exhibition from "@/lib/models/Exhibition";
+import { DEFAULT_EXHIBITIONS } from "@/lib/defaultExhibitions";
 
 export async function GET() {
   try {
     await connectDB();
-    const exhibitions = await Exhibition.find({}).sort({ startDate: 1 });
+    let exhibitions = await Exhibition.find({}).sort({ createdAt: -1 });
+
+    // Seed default exhibitions if collection is empty
+    if (exhibitions.length === 0 && DEFAULT_EXHIBITIONS.length > 0) {
+      try {
+        const seedPayload = DEFAULT_EXHIBITIONS.map((evt) => ({
+          title: evt.title,
+          slug: evt.slug || evt.id,
+          category: evt.category || "General",
+          subtitle: evt.subtitle || "",
+          dates: evt.dates || "TBD",
+          monthYear: evt.monthYear || "2026",
+          venue: evt.venue || "Delhi NCR",
+          shortVenue: evt.shortVenue || "Delhi",
+          description: evt.description || "",
+          officialUrl: evt.officialUrl || "https://kioskra.com",
+          halls: evt.halls || "",
+          logoType: evt.logoType || "mark",
+          logoSrc: evt.logoSrc || "",
+          logoText: evt.logoText || "",
+          badgeBg: evt.badgeBg || "",
+          status: "Published",
+        }));
+        await Exhibition.insertMany(seedPayload);
+        exhibitions = await Exhibition.find({}).sort({ createdAt: -1 });
+      } catch (seedErr) {
+        console.warn("Exhibitions auto-seed notice:", seedErr);
+      }
+    }
+
     return NextResponse.json({ success: true, exhibitions }, { status: 200 });
   } catch (error: unknown) {
     console.error("GET /api/exhibitions Error:", error);
@@ -24,45 +54,53 @@ export async function POST(request: Request) {
     const {
       title,
       slug,
-      startDate,
-      endDate,
-      location,
+      category,
+      subtitle,
+      dates,
+      monthYear,
       venue,
-      descriptionMarkdown,
-      featuredImage,
-      metaTitle,
-      metaDescription,
+      shortVenue,
+      description,
+      officialUrl,
+      halls,
+      logoType,
+      logoSrc,
+      logoText,
+      badgeBg,
       status,
     } = body;
 
-    if (
-      !title ||
-      !slug ||
-      !startDate ||
-      !endDate ||
-      !location ||
-      !venue ||
-      !descriptionMarkdown ||
-      !featuredImage
-    ) {
+    if (!title || !dates || !venue || !description) {
       return NextResponse.json(
-        { error: "All core fields (title, slug, dates, venue, location, description, image) are required." },
+        { error: "Title, dates, venue, and description are required." },
         { status: 400 }
       );
     }
 
+    const generatedSlug =
+      slug ||
+      title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)+/g, "") + `-${Date.now()}`;
+
     const exhibition = await Exhibition.create({
       title,
-      slug,
-      startDate: new Date(startDate),
-      endDate: new Date(endDate),
-      location,
-      venue,
-      descriptionMarkdown,
-      featuredImage,
-      metaTitle: metaTitle || `${title} | Kioskra`,
-      metaDescription: metaDescription || `Looking to exhibit at ${title}? Get a quote today.`,
-      status: status || "Draft",
+      slug: generatedSlug,
+      category: category || "General",
+      subtitle: subtitle || "",
+      dates: dates || "TBD",
+      monthYear: monthYear || "2026",
+      venue: venue || "Delhi NCR",
+      shortVenue: shortVenue || venue,
+      description,
+      officialUrl: officialUrl || "https://kioskra.com",
+      halls: halls || "",
+      logoType: logoType || "mark",
+      logoSrc: logoSrc || "",
+      logoText: logoText || "",
+      badgeBg: badgeBg || "",
+      status: status || "Published",
     });
 
     return NextResponse.json({ success: true, exhibition }, { status: 201 });

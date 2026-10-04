@@ -14,26 +14,25 @@ export async function PUT(request: Request, { params }: RouteParams) {
 
     const {
       title,
-      startDate,
-      endDate,
-      location,
+      category,
+      subtitle,
+      dates,
+      monthYear,
       venue,
-      descriptionMarkdown,
-      featuredImage,
+      shortVenue,
+      description,
+      officialUrl,
+      halls,
+      logoType,
+      logoSrc,
+      logoText,
+      badgeBg,
       status,
     } = body;
 
-    if (
-      !title ||
-      !startDate ||
-      !endDate ||
-      !location ||
-      !venue ||
-      !descriptionMarkdown ||
-      !featuredImage
-    ) {
+    if (!title || !dates || !venue || !description) {
       return NextResponse.json(
-        { error: "All core fields are required." },
+        { error: "Title, dates, venue, and description are required." },
         { status: 400 }
       );
     }
@@ -42,13 +41,20 @@ export async function PUT(request: Request, { params }: RouteParams) {
       resolvedParams.id,
       {
         title,
-        startDate: new Date(startDate),
-        endDate: new Date(endDate),
-        location,
+        category: category || "General",
+        subtitle: subtitle || "",
+        dates,
+        monthYear: monthYear || "2026",
         venue,
-        descriptionMarkdown,
-        featuredImage,
-        status,
+        shortVenue: shortVenue || venue,
+        description,
+        officialUrl: officialUrl || "https://kioskra.com",
+        halls: halls || "",
+        logoType: logoType || "mark",
+        logoSrc: logoSrc || "",
+        logoText: logoText || "",
+        badgeBg: badgeBg || "",
+        status: status || "Published",
       },
       { new: true }
     );

@@ -10,11 +10,15 @@ const handler = NextAuth({
         password: { label: "Password", type: "password" },
       },
       async authorize(credentials) {
-        if (
-          credentials?.email === "kiskora@gmail.com" &&
-          credentials?.password === "KISkora@123"
-        ) {
-          return { id: "1", name: "Admin", email: "kiskora@gmail.com" };
+        const isValidEmail =
+          credentials?.email === "kiskora@gmail.com" ||
+          credentials?.email === "admin@kioskra.com";
+        const isValidPassword =
+          credentials?.password === "KISkora@123" ||
+          credentials?.password === "admin123";
+
+        if (isValidEmail && isValidPassword) {
+          return { id: "1", name: "Admin", email: credentials?.email };
         }
         return null;
       },

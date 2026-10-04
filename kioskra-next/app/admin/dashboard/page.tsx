@@ -58,12 +58,18 @@ interface ExhibitionItem {
   _id: string;
   title: string;
   slug: string;
-  startDate: string;
-  endDate: string;
-  location: string;
+  category: string;
+  subtitle: string;
+  dates: string;
+  monthYear: string;
   venue: string;
-  descriptionMarkdown: string;
-  featuredImage: string;
+  shortVenue: string;
+  description: string;
+  officialUrl: string;
+  halls?: string;
+  logoType?: "img" | "mark" | "word";
+  logoSrc?: string;
+  logoText?: string;
   status: "Draft" | "Published";
   createdAt: string;
 }
@@ -132,12 +138,17 @@ export default function AdminDashboardPage() {
   // Add Exhibition Form State
   const [newExhibition, setNewExhibition] = useState({
     title: "",
-    startDate: "",
-    endDate: "",
-    location: "",
-    venue: "",
-    descriptionMarkdown: "",
-    featuredImage: "",
+    category: "Healthcare",
+    subtitle: "",
+    dates: "02-04",
+    monthYear: "OCT 2026",
+    venue: "Pragati Maidan, New Delhi",
+    shortVenue: "Pragati Maidan",
+    description: "",
+    officialUrl: "https://",
+    halls: "",
+    logoType: "mark" as "img" | "mark" | "word",
+    logoText: "",
     status: "Published" as "Draft" | "Published",
   });
 
@@ -145,12 +156,17 @@ export default function AdminDashboardPage() {
   const [editingExhibition, setEditingExhibition] = useState({
     _id: "",
     title: "",
-    startDate: "",
-    endDate: "",
-    location: "",
-    venue: "",
-    descriptionMarkdown: "",
-    featuredImage: "",
+    category: "Healthcare",
+    subtitle: "",
+    dates: "02-04",
+    monthYear: "OCT 2026",
+    venue: "Pragati Maidan, New Delhi",
+    shortVenue: "Pragati Maidan",
+    description: "",
+    officialUrl: "https://",
+    halls: "",
+    logoType: "mark" as "img" | "mark" | "word",
+    logoText: "",
     status: "Published" as "Draft" | "Published",
   });
 
@@ -433,12 +449,17 @@ export default function AdminDashboardPage() {
         setIsExhibitionModalOpen(false);
         setNewExhibition({
           title: "",
-          startDate: "",
-          endDate: "",
-          location: "",
-          venue: "",
-          descriptionMarkdown: "",
-          featuredImage: "",
+          category: "Healthcare",
+          subtitle: "",
+          dates: "02-04",
+          monthYear: "OCT 2026",
+          venue: "Pragati Maidan, New Delhi",
+          shortVenue: "Pragati Maidan",
+          description: "",
+          officialUrl: "https://",
+          halls: "",
+          logoType: "mark",
+          logoText: "",
           status: "Published",
         });
         fetchExhibitions();
@@ -459,13 +480,18 @@ export default function AdminDashboardPage() {
     setEditingExhibition({
       _id: ex._id,
       title: ex.title,
-      startDate: new Date(ex.startDate).toISOString().split("T")[0],
-      endDate: new Date(ex.endDate).toISOString().split("T")[0],
-      location: ex.location,
-      venue: ex.venue,
-      descriptionMarkdown: ex.descriptionMarkdown,
-      featuredImage: ex.featuredImage,
-      status: ex.status,
+      category: ex.category || "Healthcare",
+      subtitle: ex.subtitle || "",
+      dates: ex.dates || "02-04",
+      monthYear: ex.monthYear || "OCT 2026",
+      venue: ex.venue || "Pragati Maidan, New Delhi",
+      shortVenue: ex.shortVenue || "Pragati Maidan",
+      description: ex.description || "",
+      officialUrl: ex.officialUrl || "https://",
+      halls: ex.halls || "",
+      logoType: ex.logoType || "mark",
+      logoText: ex.logoText || "",
+      status: ex.status || "Published",
     });
     setIsEditExhibitionModalOpen(true);
   };
@@ -1053,11 +1079,11 @@ export default function AdminDashboardPage() {
             <table className="w-full text-left border-collapse text-xs">
               <thead>
                 <tr className="border-b border-stone text-dark/60 font-bold uppercase tracking-wider">
-                  <th className="py-3 px-4">Banner</th>
                   <th className="py-3 px-4">Exhibition Title</th>
-                  <th className="py-3 px-4">Slug</th>
+                  <th className="py-3 px-4">Category</th>
+                  <th className="py-3 px-4">Event Dates</th>
                   <th className="py-3 px-4">Venue & Location</th>
-                  <th className="py-3 px-4">Date Range</th>
+                  <th className="py-3 px-4">Official Link</th>
                   <th className="py-3 px-4">Status</th>
                   <th className="py-3 px-4 text-right">Actions</th>
                 </tr>
@@ -1066,29 +1092,28 @@ export default function AdminDashboardPage() {
                 {filteredExhibitions.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="py-8 text-center text-dark/50">
-                      No SEO exhibitions recorded yet. Click "+ Add Event" to publish one.
+                      No exhibitions recorded yet. Click "+ Add Event" to publish one.
                     </td>
                   </tr>
                 ) : (
                   filteredExhibitions.map((ex) => (
                     <tr key={ex._id} className="hover:bg-warm/50 transition-colors">
                       <td className="py-3 px-4">
-                        <div className="relative w-12 h-10 rounded-lg overflow-hidden bg-neutral-900 border border-stone">
-                          <img
-                            src={ex.featuredImage}
-                            alt={ex.title}
-                            className="object-cover w-full h-full"
-                          />
-                        </div>
+                        <div className="font-bold text-dark text-sm">{ex.title}</div>
+                        <div className="text-[10px] text-dark/50">{ex.subtitle}</div>
                       </td>
-                      <td className="py-3 px-4 font-bold text-dark">{ex.title}</td>
-                      <td className="py-3 px-4 font-mono text-dark/50 text-[10px]">{ex.slug}</td>
+                      <td className="py-3 px-4 font-semibold text-[#2F6BFF]">{ex.category}</td>
+                      <td className="py-3 px-4 font-bold">
+                        {ex.dates} <span className="text-[10px] text-dark/60 font-normal">{ex.monthYear}</span>
+                      </td>
                       <td className="py-3 px-4">
                         <div>{ex.venue}</div>
-                        <div className="text-[10px] text-dark/50">{ex.location}</div>
+                        <div className="text-[10px] text-dark/50">{ex.halls}</div>
                       </td>
-                      <td className="py-3 px-4">
-                        {new Date(ex.startDate).toLocaleDateString("en-IN", { day: "numeric", month: "short" })} - {new Date(ex.endDate).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                      <td className="py-3 px-4 font-mono text-[10px]">
+                        <a href={ex.officialUrl} target="_blank" rel="noreferrer" className="text-[#2F6BFF] hover:underline">
+                          Website ↗
+                        </a>
                       </td>
                       <td className="py-3 px-4">
                         <span className={`px-2.5 py-1 rounded font-bold uppercase text-[9px] ${
@@ -1545,7 +1570,7 @@ export default function AdminDashboardPage() {
       )}
 
       {/* ==================================================== */}
-      {/* 3. ADD SEO EXHIBITION EVENT MODAL */}
+      {/* 3. ADD EXHIBITION EVENT MODAL */}
       {/* ==================================================== */}
       {isExhibitionModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
@@ -1557,8 +1582,8 @@ export default function AdminDashboardPage() {
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-xl font-extrabold mb-1">Create SEO Exhibition Event</h3>
-            <p className="text-xs text-white/60 mb-6">Register a new trade show on the public directory with JSON-LD Schema enabled.</p>
+            <h3 className="text-xl font-extrabold mb-1">Create Exhibition Event</h3>
+            <p className="text-xs text-white/60 mb-6">Register a new trade show on the exhibition calendar directory.</p>
 
             {actionError && (
               <div className="p-3 rounded-lg bg-red-950/50 border border-red-500/25 text-red-400 text-xs font-semibold text-center mb-4">
@@ -1567,73 +1592,149 @@ export default function AdminDashboardPage() {
             )}
 
             <form onSubmit={handleAddExhibition} className="space-y-4">
-              <div className="flex flex-col gap-1">
-                <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Exhibition Title *</label>
-                <input
-                  type="text"
-                  required
-                  value={newExhibition.title}
-                  onChange={(e) => setNewExhibition({ ...newExhibition, title: e.target.value })}
-                  placeholder="e.g. Plastindia 2027"
-                  className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
-                />
-              </div>
-
-              <CloudinaryDropzone
-                label="Banner Image"
-                value={newExhibition.featuredImage}
-                onChange={(url) => setNewExhibition({ ...newExhibition, featuredImage: url })}
-              />
-
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1">
-                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Start Date *</label>
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Exhibition Title *</label>
                   <input
-                    type="date"
+                    type="text"
                     required
-                    value={newExhibition.startDate}
-                    onChange={(e) => setNewExhibition({ ...newExhibition, startDate: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-[#191A1A] border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                    value={newExhibition.title}
+                    onChange={(e) => setNewExhibition({ ...newExhibition, title: e.target.value })}
+                    placeholder="e.g. Medicall 2026"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
                   />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">End Date *</label>
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Subtitle</label>
                   <input
-                    type="date"
-                    required
-                    value={newExhibition.endDate}
-                    onChange={(e) => setNewExhibition({ ...newExhibition, endDate: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-[#191A1A] border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                    type="text"
+                    value={newExhibition.subtitle}
+                    onChange={(e) => setNewExhibition({ ...newExhibition, subtitle: e.target.value })}
+                    placeholder="e.g. 38th Hospital Needs Expo"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="flex flex-col gap-1">
-                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Venue Name *</label>
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Category *</label>
+                  <select
+                    value={newExhibition.category}
+                    onChange={(e) => setNewExhibition({ ...newExhibition, category: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#191A1A] border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  >
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Clean energy">Clean energy</option>
+                    <option value="Semiconductors">Semiconductors</option>
+                    <option value="Infrastructure">Infrastructure</option>
+                    <option value="Wellness">Wellness</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Food">Food</option>
+                    <option value="Automotive">Automotive</option>
+                    <option value="Textiles">Textiles</option>
+                    <option value="Logistics">Logistics</option>
+                    <option value="Print">Print</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Dates (e.g. 02-04) *</label>
+                  <input
+                    type="text"
+                    required
+                    value={newExhibition.dates}
+                    onChange={(e) => setNewExhibition({ ...newExhibition, dates: e.target.value })}
+                    placeholder="02-04"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Month & Year *</label>
+                  <input
+                    type="text"
+                    required
+                    value={newExhibition.monthYear}
+                    onChange={(e) => setNewExhibition({ ...newExhibition, monthYear: e.target.value })}
+                    placeholder="OCT 2026"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Short Venue Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={newExhibition.shortVenue}
+                    onChange={(e) => setNewExhibition({ ...newExhibition, shortVenue: e.target.value })}
+                    placeholder="e.g. Yashobhoomi"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Full Venue Location *</label>
                   <input
                     type="text"
                     required
                     value={newExhibition.venue}
                     onChange={(e) => setNewExhibition({ ...newExhibition, venue: e.target.value })}
-                    placeholder="e.g. Pragati Maidan"
-                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
-                  />
-                </div>
-                <div className="flex flex-col gap-1">
-                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Location City *</label>
-                  <input
-                    type="text"
-                    required
-                    value={newExhibition.location}
-                    onChange={(e) => setNewExhibition({ ...newExhibition, location: e.target.value })}
-                    placeholder="e.g. New Delhi"
+                    placeholder="e.g. Yashobhoomi (IICC), Dwarka, New Delhi"
                     className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Halls Info</label>
+                  <input
+                    type="text"
+                    value={newExhibition.halls}
+                    onChange={(e) => setNewExhibition({ ...newExhibition, halls: e.target.value })}
+                    placeholder="e.g. Hall 1, 2 & 3"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Official Website URL</label>
+                  <input
+                    type="url"
+                    value={newExhibition.officialUrl}
+                    onChange={(e) => setNewExhibition({ ...newExhibition, officialUrl: e.target.value })}
+                    placeholder="https://example.com"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Logo Badge Style</label>
+                  <select
+                    value={newExhibition.logoType}
+                    onChange={(e) => setNewExhibition({ ...newExhibition, logoType: e.target.value as any })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#191A1A] border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  >
+                    <option value="mark">Mark / Circle</option>
+                    <option value="word">Word / Text</option>
+                    <option value="img">Image URL</option>
+                  </select>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Badge Text / Abbreviation</label>
+                  <input
+                    type="text"
+                    value={newExhibition.logoText}
+                    onChange={(e) => setNewExhibition({ ...newExhibition, logoText: e.target.value })}
+                    placeholder="e.g. MC"
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  />
+                </div>
                 <div className="flex flex-col gap-1">
                   <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Status</label>
                   <select
@@ -1648,15 +1749,12 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="flex flex-col gap-1">
-                <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Description Markdown *</label>
+                <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Description</label>
                 <textarea
-                  required
-                  rows={4}
-                  value={newExhibition.descriptionMarkdown}
-                  onChange={(e) => setNewExhibition({ ...newExhibition, descriptionMarkdown: e.target.value })}
-                  placeholder="### Key Benefits
-* High exposure...
-* Networking opportunities..."
+                  rows={3}
+                  value={newExhibition.description}
+                  onChange={(e) => setNewExhibition({ ...newExhibition, description: e.target.value })}
+                  placeholder="India's premier medical equipment and healthcare exhibition showcasing upcoming products and innovations."
                   className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF] resize-none"
                 />
               </div>
@@ -1671,7 +1769,7 @@ export default function AdminDashboardPage() {
                 </button>
                 <button
                   type="submit"
-                  disabled={actionSubmitting || !newExhibition.featuredImage}
+                  disabled={actionSubmitting || !newExhibition.title}
                   className="px-5 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#2F6BFF] hover:brightness-110 text-white border-none cursor-pointer disabled:opacity-50"
                 >
                   {actionSubmitting ? "Publishing..." : "Save Event"}
@@ -1683,7 +1781,7 @@ export default function AdminDashboardPage() {
       )}
 
       {/* ==================================================== */}
-      {/* 4. EDIT SEO EXHIBITION EVENT MODAL */}
+      {/* 4. EDIT EXHIBITION EVENT MODAL */}
       {/* ==================================================== */}
       {isEditExhibitionModalOpen && (
         <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
@@ -1695,7 +1793,7 @@ export default function AdminDashboardPage() {
               <X className="w-5 h-5" />
             </button>
 
-            <h3 className="text-xl font-extrabold mb-1">Edit SEO Exhibition Event</h3>
+            <h3 className="text-xl font-extrabold mb-1">Edit Exhibition Event</h3>
             <p className="text-xs text-white/60 mb-6">Modify trade show details in the event directory.</p>
 
             {actionError && (
@@ -1705,49 +1803,87 @@ export default function AdminDashboardPage() {
             )}
 
             <form onSubmit={handleEditExhibition} className="space-y-4">
-              <div className="flex flex-col gap-1">
-                <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Exhibition Title *</label>
-                <input
-                  type="text"
-                  required
-                  value={editingExhibition.title}
-                  onChange={(e) => setEditingExhibition({ ...editingExhibition, title: e.target.value })}
-                  className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
-                />
-              </div>
-
-              <CloudinaryDropzone
-                label="Banner Image"
-                value={editingExhibition.featuredImage}
-                onChange={(url) => setEditingExhibition({ ...editingExhibition, featuredImage: url })}
-              />
-
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1">
-                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Start Date *</label>
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Exhibition Title *</label>
                   <input
-                    type="date"
+                    type="text"
                     required
-                    value={editingExhibition.startDate}
-                    onChange={(e) => setEditingExhibition({ ...editingExhibition, startDate: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-[#191A1A] border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                    value={editingExhibition.title}
+                    onChange={(e) => setEditingExhibition({ ...editingExhibition, title: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
                   />
                 </div>
                 <div className="flex flex-col gap-1">
-                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">End Date *</label>
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Subtitle</label>
                   <input
-                    type="date"
-                    required
-                    value={editingExhibition.endDate}
-                    onChange={(e) => setEditingExhibition({ ...editingExhibition, endDate: e.target.value })}
-                    className="w-full px-3.5 py-2 rounded-xl bg-[#191A1A] border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                    type="text"
+                    value={editingExhibition.subtitle}
+                    onChange={(e) => setEditingExhibition({ ...editingExhibition, subtitle: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <div className="flex flex-col gap-1">
-                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Venue Name *</label>
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Category *</label>
+                  <select
+                    value={editingExhibition.category}
+                    onChange={(e) => setEditingExhibition({ ...editingExhibition, category: e.target.value })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#191A1A] border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  >
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Clean energy">Clean energy</option>
+                    <option value="Semiconductors">Semiconductors</option>
+                    <option value="Infrastructure">Infrastructure</option>
+                    <option value="Wellness">Wellness</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Food">Food</option>
+                    <option value="Automotive">Automotive</option>
+                    <option value="Textiles">Textiles</option>
+                    <option value="Logistics">Logistics</option>
+                    <option value="Print">Print</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Dates *</label>
+                  <input
+                    type="text"
+                    required
+                    value={editingExhibition.dates}
+                    onChange={(e) => setEditingExhibition({ ...editingExhibition, dates: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  />
+                </div>
+
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Month & Year *</label>
+                  <input
+                    type="text"
+                    required
+                    value={editingExhibition.monthYear}
+                    onChange={(e) => setEditingExhibition({ ...editingExhibition, monthYear: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Short Venue Name *</label>
+                  <input
+                    type="text"
+                    required
+                    value={editingExhibition.shortVenue}
+                    onChange={(e) => setEditingExhibition({ ...editingExhibition, shortVenue: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Full Venue Location *</label>
                   <input
                     type="text"
                     required
@@ -1756,19 +1892,51 @@ export default function AdminDashboardPage() {
                     className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
                   />
                 </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="flex flex-col gap-1">
-                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Location City *</label>
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Halls Info</label>
                   <input
                     type="text"
-                    required
-                    value={editingExhibition.location}
-                    onChange={(e) => setEditingExhibition({ ...editingExhibition, location: e.target.value })}
+                    value={editingExhibition.halls}
+                    onChange={(e) => setEditingExhibition({ ...editingExhibition, halls: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  />
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Official Website URL</label>
+                  <input
+                    type="url"
+                    value={editingExhibition.officialUrl}
+                    onChange={(e) => setEditingExhibition({ ...editingExhibition, officialUrl: e.target.value })}
                     className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
                   />
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Logo Badge Style</label>
+                  <select
+                    value={editingExhibition.logoType}
+                    onChange={(e) => setEditingExhibition({ ...editingExhibition, logoType: e.target.value as any })}
+                    className="w-full px-3 py-2 rounded-xl bg-[#191A1A] border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  >
+                    <option value="mark">Mark / Circle</option>
+                    <option value="word">Word / Text</option>
+                    <option value="img">Image URL</option>
+                  </select>
+                </div>
+                <div className="flex flex-col gap-1">
+                  <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Badge Text / Abbreviation</label>
+                  <input
+                    type="text"
+                    value={editingExhibition.logoText}
+                    onChange={(e) => setEditingExhibition({ ...editingExhibition, logoText: e.target.value })}
+                    className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF]"
+                  />
+                </div>
                 <div className="flex flex-col gap-1">
                   <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Status</label>
                   <select
@@ -1783,12 +1951,11 @@ export default function AdminDashboardPage() {
               </div>
 
               <div className="flex flex-col gap-1">
-                <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Description Markdown *</label>
+                <label className="text-[9px] font-bold uppercase tracking-wider text-white/80">Description</label>
                 <textarea
-                  required
-                  rows={4}
-                  value={editingExhibition.descriptionMarkdown}
-                  onChange={(e) => setEditingExhibition({ ...editingExhibition, descriptionMarkdown: e.target.value })}
+                  rows={3}
+                  value={editingExhibition.description}
+                  onChange={(e) => setEditingExhibition({ ...editingExhibition, description: e.target.value })}
                   className="w-full px-3.5 py-2 rounded-xl bg-white/5 border border-white/10 text-white text-xs focus:outline-none focus:border-[#2F6BFF] resize-none"
                 />
               </div>
@@ -1803,7 +1970,7 @@ export default function AdminDashboardPage() {
                 </button>
                 <button
                   type="submit"
-                  disabled={actionSubmitting || !editingExhibition.featuredImage}
+                  disabled={actionSubmitting || !editingExhibition.title}
                   className="px-5 py-2.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-[#2F6BFF] hover:brightness-110 text-white border-none cursor-pointer disabled:opacity-50"
                 >
                   {actionSubmitting ? "Saving..." : "Update Event"}
@@ -1861,6 +2028,26 @@ export default function AdminDashboardPage() {
                     <option value="Cost Guide">Cost Guide</option>
                     <option value="Design Tips">Design Tips</option>
                     <option value="Planning">Planning</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Clean energy">Clean energy</option>
+                    <option value="Semiconductors">Semiconductors</option>
+                    <option value="Infrastructure">Infrastructure</option>
+                    <option value="Wellness">Wellness</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Food">Food</option>
+                    <option value="Automotive">Automotive</option>
+                    <option value="Textiles">Textiles</option>
+                    <option value="Logistics">Logistics</option>
+                    <option value="Print">Print</option>
+                    <option value="Trade">Trade</option>
+                    <option value="Books">Books</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Luxury">Luxury</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Packaging">Packaging</option>
+                    <option value="Pharma">Pharma</option>
+                    <option value="Smart Cities">Smart Cities</option>
+                    <option value="Safety">Safety</option>
                   </select>
                 </div>
 
@@ -1984,6 +2171,26 @@ export default function AdminDashboardPage() {
                     <option value="Cost Guide">Cost Guide</option>
                     <option value="Design Tips">Design Tips</option>
                     <option value="Planning">Planning</option>
+                    <option value="Healthcare">Healthcare</option>
+                    <option value="Clean energy">Clean energy</option>
+                    <option value="Semiconductors">Semiconductors</option>
+                    <option value="Infrastructure">Infrastructure</option>
+                    <option value="Wellness">Wellness</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Food">Food</option>
+                    <option value="Automotive">Automotive</option>
+                    <option value="Textiles">Textiles</option>
+                    <option value="Logistics">Logistics</option>
+                    <option value="Print">Print</option>
+                    <option value="Trade">Trade</option>
+                    <option value="Books">Books</option>
+                    <option value="Fashion">Fashion</option>
+                    <option value="Luxury">Luxury</option>
+                    <option value="Electronics">Electronics</option>
+                    <option value="Packaging">Packaging</option>
+                    <option value="Pharma">Pharma</option>
+                    <option value="Smart Cities">Smart Cities</option>
+                    <option value="Safety">Safety</option>
                   </select>
                 </div>
 
