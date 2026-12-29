@@ -8,10 +8,9 @@ import { Metadata } from "next";
 
 export const metadata: Metadata = {
   title: "About Us & Leadership | Kioskra Exhibitions",
-  description: "Discover Kioskra's spatial design philosophy, our premium exhibition stall fabrication capabilities, and the leadership vision of Piyush Gupta & Sourav Sharma.",
+  description: "Discover Kioskra's spatial design philosophy, our premium exhibition stall fabrication capabilities, and the leadership vision of Sourav Sharma.",
   keywords: [
-    "Kioskra directors",
-    "Piyush Gupta",
+    "Kioskra director",
     "Sourav Sharma",
     "exhibition designers Delhi",
     "stall fabrication specialists",
@@ -28,13 +27,6 @@ export default function AboutPage() {
   ];
 
   const leadership = [
-    {
-      name: "Piyush Gupta",
-      role: "Director of Design & Strategy",
-      image: "/images/piyush_gupta.webp",
-      bio: "Piyush heads the architectural design and spatial strategy division at Kioskra. With a focus on modern structural aesthetics and visual merchandising, he transforms raw corporate briefs into striking, high-impact spatial statements.",
-      specialty: "Parametric Design, Client Relations & Spatial Planning",
-    },
     {
       name: "Sourav Sharma",
       role: "Director of Production & Project Delivery",
@@ -151,12 +143,12 @@ export default function AboutPage() {
               The Minds Behind <span className="font-serif-italic text-brand-electricBlue">Kioskra</span>
             </h2>
             <p className="text-sm text-brand-charcoal/70 leading-relaxed">
-              Our directors combine creative spatial design with technical fabrication excellence to deliver stunning project handovers pan-India.
+              Our director combines creative spatial design with technical fabrication excellence to deliver stunning project handovers pan-India.
             </p>
           </div>
 
           {/* Leaders Grid */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-5xl mx-auto">
+          <div className="grid grid-cols-1 gap-12 max-w-xl mx-auto">
             {leadership.map((leader, idx) => (
               <div
                 key={idx}

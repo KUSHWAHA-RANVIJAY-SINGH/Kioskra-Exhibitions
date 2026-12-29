@@ -1,23 +1,17 @@
 import React from "react";
-import Section from "@/components/Section";
-import Heading from "@/components/Heading";
-import ProjectsCatalogClient from "@/components/ProjectsCatalogClient";
-import { projectsData } from "@/lib/projectsData";
-import connectDB from "@/lib/db";
-import Project from "@/lib/models/Project";
 import { Metadata } from "next";
-
-export const dynamic = "force-dynamic";
-export const fetchCache = "force-no-store";
+import PortfolioGalleryClient from "@/components/PortfolioGalleryClient";
+import { portfolioImages } from "@/lib/portfolioData";
 
 export const metadata: Metadata = {
-  title: "Exhibition Portfolio & Case Studies | Kioskra Exhibitions",
-  description: "Browse Kioskra's award-winning portfolio of custom exhibition stalls, double-decker pavilions, turnkey physical builds, and premium 3D spatial renders executed across India.",
+  title: "Our Portfolio | Kioskra Exhibitions",
+  description:
+    "Selected exhibition stall designs and brand experiences by Kioskra Exhibitions.",
   keywords: [
     "exhibition portfolio",
     "stalls gallery",
     "Kioskra portfolio",
-    "double decker stalls",
+    "exhibition stall design",
     "custom fabrication",
     "BKC Mumbai",
     "Pragati Maidan Delhi",
@@ -25,77 +19,30 @@ export const metadata: Metadata = {
   ],
 };
 
-export default async function PortfolioPage() {
-  let dbProjectsList: any[] = [];
-
-  try {
-    await connectDB();
-    let dbProjects = await Project.find({}).sort({ createdAt: -1 });
-    
-    // Auto seed default projects ONLY if collection is empty
-    if (dbProjects.length === 0 && projectsData.length > 0) {
-      try {
-        const seedPayload = projectsData.map((p) => ({
-          title: p.title,
-          slug: p.slug,
-          category: p.category,
-          clientName: p.client,
-          location: p.location,
-          featuredImage: p.heroImage,
-          galleryImages: p.galleryImages || [],
-          description: p.challenge || "",
-        }));
-        await Project.insertMany(seedPayload);
-        dbProjects = await Project.find({}).sort({ createdAt: -1 });
-      } catch (seedErr) {
-        console.warn("Portfolio auto seed error:", seedErr);
-      }
-    }
-    
-    dbProjectsList = JSON.parse(JSON.stringify(dbProjects));
-  } catch (err) {
-    console.error("Failed to load projects from DB:", err);
-  }
-
-  // Map Mongoose schema properties to client UI expectations
-  const mappedDbProjects = dbProjectsList.map((project: any) => ({
-    slug: project.slug,
-    title: project.title,
-    client: project.clientName,
-    location: project.location,
-    venue: project.location,
-    areaSize: "Custom Stall",
-    year: new Date(project.createdAt).getFullYear().toString(),
-    heroImage: project.featuredImage,
-    galleryImages: project.galleryImages && project.galleryImages.length > 0 ? project.galleryImages : [project.featuredImage],
-    challenge: project.description || "Custom spatial stall design engineered and executed by Kioskra.",
-    executionDetails: "Premium modular fabrication and on-site assembly within 72 hours guaranteed.",
-    results: "Highly successful exhibition campaign with massive footfall and strong brand presence.",
-    category: project.category,
-    tag: project.category === "3D Renders" ? "3D Render" : project.category === "Double Decker" ? "Double Decker" : project.category === "Turnkey Solutions" ? "Turnkey Solution" : "Custom Stall"
-  }));
-
-  const finalProjects = mappedDbProjects.length > 0 ? mappedDbProjects : projectsData;
-
+export default function PortfolioPage() {
   return (
-    <div className="pt-20 md:pt-24 min-h-screen bg-brand-warmOffWhite">
-      {/* Header Banner Section */}
-      <Section className="py-6 sm:py-8 pb-2 sm:pb-3">
-        <Heading
-          badge="Exhibition Architecture Portfolio"
-          sansPrefix="Selected"
-          serifAccent="Spatial"
-          sansSuffix="Commissions"
-          subtitle="Explore our curated catalog of bespoke exhibition pavilions, monolithic stands, and modular trade fair structures delivered pan-India."
-          size="xl"
-          className="mb-2 sm:mb-4"
-        />
-      </Section>
+    <div className="min-h-screen bg-white text-[#171717] pt-24 md:pt-28">
+      <section className="px-[3.2%] pt-8 sm:pt-12 pb-7 sm:pb-9 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <h1 className="m-0 font-sans font-medium text-[clamp(2.375rem,6vw,4.75rem)] leading-[1.02] tracking-[-0.045em] text-[#171717]">
+          Our Portfolio.
+        </h1>
+        <p className="text-[10px] sm:text-[11px] font-medium uppercase tracking-[0.18em] text-[#777777] sm:text-right">
+          Exhibition Design &amp; Execution
+        </p>
+      </section>
 
-      {/* Interactive Catalog Section */}
-      <Section className="pt-0 pb-12 sm:pb-16">
-        <ProjectsCatalogClient projects={finalProjects} />
-      </Section>
+      <section className="px-[3.2%]">
+        <PortfolioGalleryClient images={portfolioImages} />
+      </section>
+
+      <section className="px-4 py-14 sm:py-20 text-center">
+        <p className="m-0 text-xs uppercase tracking-[0.2em] text-[#777777]">
+          That&apos;s not all
+        </p>
+        <h2 className="mt-3 mb-0 font-sans font-medium text-[clamp(1.56rem,4vw,2.625rem)] tracking-[-0.03em] text-[#171717]">
+          And many more...
+        </h2>
+      </section>
     </div>
   );
 }
