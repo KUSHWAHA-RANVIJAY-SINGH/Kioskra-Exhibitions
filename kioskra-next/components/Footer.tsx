@@ -30,7 +30,7 @@ export default function Footer() {
               Start Your Design Journey
             </span>
             <h3 className="text-xl sm:text-2xl font-extrabold tracking-tight font-sans text-white">
-              Ready to construct your brand's <span className="font-serif-italic text-accent-blue">ideal pavilion</span>?
+              Ready to construct your brand&apos;s <span className="font-serif-italic text-accent-blue">ideal pavilion</span>?
             </h3>
           </div>
           <Link
@@ -121,9 +121,6 @@ export default function Footer() {
               <Link href="/services" className="hover:text-white hover:translate-x-0.5 transition-all">
                 Exhibition Services
               </Link>
-              <Link href="/configurator" className="hover:text-white hover:translate-x-0.5 transition-all">
-                3D Configurator
-              </Link>
               <Link href="/blog" className="hover:text-white hover:translate-x-0.5 transition-all">
                 Exhibition Blog
               </Link>
@@ -160,22 +157,16 @@ export default function Footer() {
               <div className="flex items-start gap-2">
                 <Mail className="w-3.5 h-3.5 text-accent-blue flex-shrink-0 mt-0.5" />
                 <div className="flex flex-col gap-0.5">
-                  <a href="mailto:info@kioskra.com" className="hover:text-white transition-colors">
-                    info@kioskra.com
-                  </a>
-                  <a href="mailto:sales@kioskra.com" className="hover:text-white transition-colors">
-                    sales@kioskra.com
+                  <a href="mailto:kioskraexhibitions@gmail.com" className="hover:text-white transition-colors">
+                    kioskraexhibitions@gmail.com
                   </a>
                 </div>
               </div>
               <div className="flex items-start gap-2">
                 <Phone className="w-3.5 h-3.5 text-accent-blue flex-shrink-0 mt-0.5" />
                 <div className="flex flex-col gap-0.5">
-                  <a href="tel:+919643378735" className="hover:text-white transition-colors">
-                    +91 96433 78735
-                  </a>
-                  <a href="tel:+918377929424" className="hover:text-white transition-colors">
-                    +91 83779 29424
+                  <a href="tel:+918882737989" className="hover:text-white transition-colors">
+                    +91 88827 37989
                   </a>
                 </div>
               </div>
@@ -197,7 +188,7 @@ export default function Footer() {
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-[10px] text-white/50">
           <p>© {currentYear} Kioskra Exhibitions – All Rights Reserved.</p>
           <div className="flex items-center gap-3">
-            <span>DNOIN Minimalist Aesthetics</span>
+            <span>Design. Build. Bring Brands to Life.</span>
             <span>•</span>
             <span>Pan-India Execution</span>
           </div>

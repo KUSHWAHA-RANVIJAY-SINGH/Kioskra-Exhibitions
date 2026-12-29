@@ -6,35 +6,35 @@ import { usePathname } from "next/navigation";
 
 export default function FloatingContactWidget() {
   const pathname = usePathname();
-
-  // Hide contact widget on admin routes
-  if (pathname.startsWith("/admin")) {
-    return null;
-  }
   const [showPhoneTooltip, setShowPhoneTooltip] = useState(false);
   const [showWhatsAppTooltip, setShowWhatsAppTooltip] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
 
   useEffect(() => {
-    if (typeof window === "undefined") return;
-
     const handleScroll = () => {
       setIsScrolled(window.scrollY > 150);
     };
 
     window.addEventListener("scroll", handleScroll, { passive: true });
-    handleScroll(); // Initial check
+    handleScroll();
 
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  // Hide contact widget on admin routes (after all hooks to obey Rules of Hooks)
+  if (pathname.startsWith("/admin")) {
+    return null;
+  }
+
   const message =
     "Hi Kioskra Team, I am interested in designing and fabricating an exhibition stall for an upcoming trade show. Please share your portfolio and pricing details.";
-  const whatsappUrl = `https://wa.me/919643378735?text=${encodeURIComponent(message)}`;
+  const whatsappUrl = `https://wa.me/918882737989?text=${encodeURIComponent(message)}`;
 
   return (
     <>
-      <style dangerouslySetInnerHTML={{ __html: `
+      <style
+        dangerouslySetInnerHTML={{
+          __html: `
         @media (max-height: 500px) {
           .mobile-landscape-widget {
             bottom: 16px !important;
@@ -49,35 +49,43 @@ export default function FloatingContactWidget() {
             display: none !important;
           }
         }
-      `}} />
-      <div className={`fixed bottom-6 right-6 z-50 flex flex-col gap-3.5 items-end transition-all duration-300 mobile-landscape-widget ${
-        !isScrolled ? "opacity-0 pointer-events-none sm:opacity-100 sm:pointer-events-auto" : "opacity-100 pointer-events-auto"
-      }`}>
+      `,
+        }}
+      />
+      <div
+        className={`fixed bottom-6 right-6 z-50 flex flex-col gap-3.5 items-end transition-all duration-300 mobile-landscape-widget ${
+          !isScrolled
+            ? "opacity-0 pointer-events-none sm:opacity-100 sm:pointer-events-auto"
+            : "opacity-100 pointer-events-auto"
+        }`}
+      >
         {/* Phone Call Button */}
         <div className="relative flex items-center">
-          {/* Multi-number Popover / Tooltip */}
           <div
-            className={`absolute right-14 bg-neutral-900/95 backdrop-blur-md text-white text-[11px] font-bold p-2.5 rounded-xl border border-neutral-700 shadow-2xl transition-all duration-200 flex flex-col gap-1.5 ${
-              showPhoneTooltip ? "opacity-100 translate-x-0 pointer-events-auto" : "opacity-0 translate-x-2 pointer-events-none"
+            className={`absolute right-14 bg-neutral-900/95 backdrop-blur-md text-white text-[11px] font-bold p-2.5 rounded-xl border border-neutral-700 shadow-2xl transition-all duration-200 flex flex-col gap-1 whitespace-nowrap tooltip-text ${
+              showPhoneTooltip
+                ? "opacity-100 translate-x-0 pointer-events-auto"
+                : "opacity-0 translate-x-2 pointer-events-none"
             }`}
             onMouseEnter={() => setShowPhoneTooltip(true)}
             onMouseLeave={() => setShowPhoneTooltip(false)}
           >
-            <span className="text-[9px] uppercase tracking-wider text-neutral-400 font-bold px-1">Call Exhibition Team</span>
-            <a href="tel:+918377929424" className="hover:text-blue-400 transition-colors px-1.5 py-1 rounded hover:bg-white/10 flex items-center gap-1.5">
-              <span>+91 83779 29424</span>
-            </a>
-            <a href="tel:+919643378735" className="hover:text-blue-400 transition-colors px-1.5 py-1 rounded hover:bg-white/10 flex items-center gap-1.5">
-              <span>+91 96433 78735</span>
+            <span className="text-[9px] uppercase tracking-wider text-neutral-400 font-bold px-1">
+              Call Kioskra
+            </span>
+            <a
+              href="tel:+918882737989"
+              className="hover:text-blue-400 transition-colors px-1.5 py-1 rounded hover:bg-white/10 flex items-center gap-1.5"
+            >
+              <span>+91 88827 37989</span>
             </a>
           </div>
           <a
-            href="tel:+918377929424"
+            href="tel:+918882737989"
             onMouseEnter={() => setShowPhoneTooltip(true)}
             onMouseLeave={() => setShowPhoneTooltip(false)}
-            onClick={() => setShowPhoneTooltip(!showPhoneTooltip)}
             className="bg-neutral-900 text-white hover:bg-neutral-800 w-12 h-12 rounded-full shadow-2xl border border-neutral-700 transition-transform duration-200 hover:scale-110 flex items-center justify-center cursor-pointer"
-            aria-label="Call Kioskra Exhibition Team"
+            aria-label="Call Kioskra Exhibitions"
           >
             <Phone className="w-5 h-5" />
           </a>
@@ -85,10 +93,11 @@ export default function FloatingContactWidget() {
 
         {/* WhatsApp Button */}
         <div className="relative flex items-center">
-          {/* Tooltip */}
           <span
             className={`absolute right-14 bg-neutral-900 text-white text-[11px] font-bold px-3 py-1.5 rounded-lg border border-neutral-700 shadow-xl whitespace-nowrap transition-all duration-200 pointer-events-none tooltip-text ${
-              showWhatsAppTooltip ? "opacity-100 translate-x-0" : "opacity-0 translate-x-2"
+              showWhatsAppTooltip
+                ? "opacity-100 translate-x-0"
+                : "opacity-0 translate-x-2"
             }`}
           >
             Chat on WhatsApp
@@ -102,12 +111,10 @@ export default function FloatingContactWidget() {
             className="bg-[#25D366] text-white hover:bg-[#20bd5a] w-12 h-12 rounded-full shadow-2xl transition-transform duration-200 hover:scale-110 flex items-center justify-center cursor-pointer relative"
             aria-label="Chat with Kioskra on WhatsApp"
           >
-            {/* Animated Notification Badge (Ping) */}
             <span className="absolute -top-1.5 -right-1.5 flex h-3 w-3">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
               <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
             </span>
-            {/* SVG WhatsApp Logo */}
             <svg
               className="w-5 h-5 fill-current"
               viewBox="0 0 24 24"

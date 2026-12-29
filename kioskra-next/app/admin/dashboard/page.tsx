@@ -676,7 +676,7 @@ export default function AdminDashboardPage() {
     return (
       ex.title.toLowerCase().includes(q) ||
       ex.venue.toLowerCase().includes(q) ||
-      ex.location.toLowerCase().includes(q)
+      ex.shortVenue.toLowerCase().includes(q)
     );
   });
 
@@ -872,7 +872,7 @@ export default function AdminDashboardPage() {
                 {filteredLeads.length === 0 ? (
                   <tr>
                     <td colSpan={7} className="py-8 text-center text-dark/50">
-                      No leads recorded yet. Submissions from the contact section or 3D Configurator will appear here.
+                      No leads recorded yet. Submissions from the contact section will appear here.
                     </td>
                   </tr>
                 ) : (

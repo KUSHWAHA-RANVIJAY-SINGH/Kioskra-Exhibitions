@@ -43,7 +43,7 @@ export async function POST(request: Request) {
 
     if (checkRateLimit(ip)) {
       return NextResponse.json(
-        { error: "Too many submissions. Please try again or call +91 83779 29424 / +91 96433 78735" },
+        { error: "Too many submissions. Please try again or call +91 88827 37989" },
         { status: 429 }
       );
     }

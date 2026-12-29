@@ -712,7 +712,7 @@ export default function BlogPageClient({ posts, dbExhibitions }: BlogPageClientP
             </a>
 
             <a
-              href="mailto:info@kioskra.com?subject=Exhibition%20Stand%20Requirement"
+              href="mailto:kioskraexhibitions@gmail.com?subject=Exhibition%20Stand%20Requirement"
               style={{
                 color: "#fff",
                 borderBottom: "1px solid rgba(255,255,255,0.5)",
@@ -1196,7 +1196,7 @@ export default function BlogPageClient({ posts, dbExhibitions }: BlogPageClientP
           </em>
         </h2>
         <a
-          href="mailto:info@kioskra.com?subject=Exhibition%20Stand%20Consultation"
+          href="mailto:kioskraexhibitions@gmail.com?subject=Exhibition%20Stand%20Consultation"
           style={{
             display: "inline-flex",
             alignItems: "center",

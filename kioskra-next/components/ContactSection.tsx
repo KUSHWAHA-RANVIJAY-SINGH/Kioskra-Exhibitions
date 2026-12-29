@@ -69,22 +69,16 @@ export default function ContactSection() {
                 <div className="flex items-start gap-3">
                   <Mail className="w-4 h-4 text-accent-blue flex-shrink-0 mt-0.5" />
                   <div className="flex flex-col gap-1">
-                    <a href="mailto:info@kioskra.com" className="hover:text-accent-blue transition-colors">
-                      info@kioskra.com
-                    </a>
-                    <a href="mailto:sales@kioskra.com" className="hover:text-accent-blue transition-colors">
-                      sales@kioskra.com
+                    <a href="mailto:kioskraexhibitions@gmail.com" className="hover:text-accent-blue transition-colors">
+                      kioskraexhibitions@gmail.com
                     </a>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <Phone className="w-4 h-4 text-accent-blue flex-shrink-0 mt-0.5" />
                   <div className="flex flex-col gap-1">
-                    <a href="tel:+919643378735" className="hover:text-accent-blue transition-colors">
-                      +91 96433 78735
-                    </a>
-                    <a href="tel:+918377929424" className="hover:text-accent-blue transition-colors">
-                      +91 83779 29424
+                    <a href="tel:+918882737989" className="hover:text-accent-blue transition-colors">
+                      +91 88827 37989
                     </a>
                   </div>
                 </div>

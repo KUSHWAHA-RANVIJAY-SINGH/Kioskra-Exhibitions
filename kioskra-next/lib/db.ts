@@ -4,7 +4,7 @@ const MONGODB_URI = process.env.MONGODB_URI || "mongodb://localhost:27017/kioskr
 
 interface MongooseCache {
   conn: typeof mongoose | null;
-  promise: Promise<typeof mongoose> | null;
+  promise: Promise<typeof mongoose | null> | null;
 }
 
 declare global {

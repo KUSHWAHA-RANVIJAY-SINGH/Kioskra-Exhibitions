@@ -247,21 +247,21 @@ export default function ProjectDetailClient({ project }: ProjectDetailClientProp
           
           <div className="space-y-2 z-10 max-w-xl">
             <span className="text-[10px] font-extrabold uppercase tracking-widest text-brand-electricBlue">
-              Interactive 3D Planning
+              Custom Exhibition Planning
             </span>
             <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Have an Upcoming Exhibition?
             </h2>
             <p className="text-xs sm:text-sm text-brand-softStone/70 leading-relaxed">
-              Design your custom layout, visualize size bounds, and request instant fabrication estimates using our signature 3D Booth Configurator.
+              Share your stall dimensions, exhibition venue, and brand brief with our team to receive a custom 3D concept design and turnkey quote.
             </p>
           </div>
 
           <Link
-            href="/configurator"
+            href="/contact"
             className="inline-flex items-center justify-center gap-2 bg-brand-electricBlue hover:bg-blue-600 text-white font-extrabold text-xs uppercase tracking-widest px-6 py-4 rounded-full transition-all shadow-md group self-start md:self-auto z-10"
           >
-            <span>Launch 3D Booth Configurator</span>
+            <span>Request Free Quote</span>
             <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
           </Link>
         </div>
